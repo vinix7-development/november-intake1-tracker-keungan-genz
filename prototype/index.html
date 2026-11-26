@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tracker Keuangan Paylater Gen Z</title>
+<style>:root{--accent:#7c3aed;--bg:#120a24}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 system-ui,"Segoe UI",sans-serif;background:var(--bg);color:#1d2230}
+main{padding:24px;width:100%;min-width:0}
+h2{font-size:22px;margin-bottom:16px}h3{font-size:16px;margin-bottom:10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border:1px solid #e3e6ee;border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+.grid>.card{margin:0}
+.k{color:#667085;font-size:13px}.v{font-size:24px;font-weight:700}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #edf0f5;white-space:nowrap}th{color:#667085;font-weight:600}
+form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:#475467}
+input,select{font:inherit;padding:8px 10px;border:1px solid #cfd4df;border-radius:8px;background:#fff;width:100%}
+.btn{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600}
+.btn.alt{background:#eef0f5;color:#1d2230}.btn.sm{padding:4px 10px;font-size:13px}
+.tag{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600}
+.g{background:#dcfae6;color:#085d3a}.y{background:#fef0c7;color:#7a4504}.r{background:#fee4e2;color:#912018}.n{background:#eef0f5;color:#344054}
+.bar{height:10px;background:#eef0f5;border-radius:99px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent)}
+.bar i.y{background:#f79009}.bar i.r{background:#d92d20}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#toast{position:fixed;right:16px;bottom:16px;background:#1d2230;color:#fff;padding:10px 16px;border-radius:8px;display:none;max-width:90vw}
+.note{font-size:12px;color:#667085;margin-top:18px}
+.donut-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.donut{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut>div{width:116px;height:116px;border-radius:50%;background:var(--card,#fff);display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px}
+.legend{list-style:none;flex:1;min-width:180px}.legend li{display:flex;gap:8px;align-items:center;padding:4px 0}.legend i{width:10px;height:10px;border-radius:3px}.legend b{margin-left:auto}
+.cols{display:flex;gap:18px;align-items:flex-end;height:240px;padding-top:10px}.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:#667085}
+.col>div{display:flex;gap:4px;align-items:flex-end;flex:1;width:100%;justify-content:center}.col i{width:32%;max-width:34px;border-radius:5px 5px 0 0;background:var(--accent)}.col i.y{background:#f79009}
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-bottom:16px}.split>.card{margin:0}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+
+/* gaya gim: terang/gelap, dock bawah, bento */
+body{--page:#f6f3ff;--ink:#241546;--card:#fff;--line:#e2d8fb;--soft:#ede7fd;--field:#fff;--muted:#6b5b95;--shadow:#ddd2fa;--head:#5b21b6;--gold:#b45309;background:var(--page);color:var(--ink)}
+body.dark{--page:#120a24;--ink:#f3efff;--card:#1e1338;--line:#3b2a6b;--soft:#35265f;--field:#150c2b;--muted:#b6a8dd;--shadow:#0a0517;--head:#c4b5fd;--gold:#fbbf24}
+#mode{margin-left:auto}
+header{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:18px 3vw}header h1{font-size:20px;color:var(--head)}
+#hud{flex:1;min-width:220px}
+main{padding:8px 3vw 120px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;box-shadow:0 5px 0 var(--shadow)}
+.k,.note,th,label,.col{color:var(--muted)}th,td{border-color:var(--soft)}
+input,select{background:var(--field);color:var(--ink);border-color:var(--line);border-radius:14px!important}
+.btn{border-radius:14px;box-shadow:0 4px 0 #4c1d95}.btn.alt{background:var(--soft);color:var(--ink);box-shadow:none}
+.bar{background:var(--soft);height:14px}.bar i{background:linear-gradient(90deg,#8b5cf6,#ec4899)}.bar i.y{background:#f59e0b}.bar i.r{background:#ef4444}
+dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);background:var(--card);border:2px solid var(--line);border-radius:28px;padding:6px;max-width:96vw;display:block}
+#nav{display:flex;gap:4px;overflow-x:auto}#nav button{display:grid;justify-items:center;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:8px 14px;border-radius:20px;cursor:pointer;white-space:nowrap}#nav button.on{background:#7c3aed;color:#fff}.ic{font-size:20px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}.bento>.card{margin:0}.w2{grid-column:span 2}.h2{grid-row:span 2}
+.gauge{width:min(100%,340px);aspect-ratio:2/1;margin:0 auto;overflow:hidden}.gauge>div{width:100%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 270deg,var(--c) 0 calc(var(--p)*.5%),var(--soft) 0 50%,transparent 0);-webkit-mask:radial-gradient(circle,transparent 56%,#000 57%);mask:radial-gradient(circle,transparent 56%,#000 57%)}
+.gv{text-align:center;font-size:40px;font-weight:800;margin-top:-50px}
+.mission{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}.mission b{margin-left:auto;color:var(--gold)}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.w2{grid-column:auto}}
+</style></head><body><header><h1>Tracker Keuangan Paylater Gen Z</h1><div id="hud"></div><button id="mode" class="btn alt sm" onclick="setMode(!document.body.classList.contains('dark'))">🌙 Mode gelap</button></header><main></main><dock><div id="nav"></div></dock><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>(n<0?'-':'')+'Rp'+Math.abs(Math.round(n)).toLocaleString('id-ID');
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const opt=a=>a.map(x=>`<option>${esc(x)}</option>`).join('');
+const table=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.length?r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}" class="k">Belum ada data.</td></tr>`}</table></div>`;
+const stat=(k,v,s='')=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="k">${s}</div></div>`;
+const bar=(label,right,pct,c='')=>`<div class="row"><span>${label}</span><span class="k">${right}</span></div><div class="bar"><i class="${c}" style="width:${Math.min(100,pct)}%"></i></div>`;
+let page,timer;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(timer);timer=setTimeout(()=>t.style.display='none',2800)}
+function go(p){page=p;render()}
+var render=function(){
+  $('#nav').innerHTML=Object.keys(PAGES).map(p=>`<button class="${p===page?'on':''}" onclick="go('${p}')">${ICONS[p]?`<span class="ic" aria-hidden="true">${ICONS[p]}</span>`:''}<span>${p}</span></button>`).join('');
+  $('main').dataset.page=page;
+  $('main').innerHTML=`<h2>${page}</h2>`+PAGES[page]()+`<p class="note">Prototipe tampilan. Data dummy, tersimpan hanya selama halaman terbuka.${typeof NOTE==='string'?' '+NOTE:''}</p>`;
+}
+function donut(entries,colors,center){const t=sum(entries,e=>e[1])||1;let a=0;const seg=entries.map((e,i)=>{const s=a;a+=e[1]/t*100;return `${colors[i%colors.length]} ${s}% ${a}%`}).join(',');
+  return `<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${seg})"><div>${center}</div></div><ul class="legend">${entries.map((e,i)=>`<li><i style="background:${colors[i%colors.length]}"></i>${esc(e[0])}<b>${rp(e[1])}</b></li>`).join('')}</ul></div>`}
+function readForm(e){e.preventDefault();return Object.fromEntries(new FormData(e.target))}
+function csv(name,rows){const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download=name;a.click()}
+
+const TITLE='Keuangan & Paylater';
+const NOTE='Aplikasi edukasi, bukan penasihat keuangan.';
+const INCOME=3000000;
+const tx=[{d:'2026-11-01',k:'Pemasukan',c:'Uang saku',v:INCOME},{d:'2026-11-12',k:'Pengeluaran',c:'Makan',v:650000},{d:'2026-11-20',k:'Pengeluaran',c:'Hiburan',v:280000}];
+const budgets={'Makan':900000,'Hiburan':300000,'Transportasi':300000};
+const loans=[{p:'Paylater A',i:'Earphone',v:600000,n:3,due:'2026-11-28',paid:1},{p:'Paylater B',i:'Sepatu',v:900000,n:3,due:'2026-11-30',paid:0}];
+let xp=120,sim=null;const got=new Set(['Streak 7 hari']);
+const inc=()=>sum(tx.filter(t=>t.k==='Pemasukan'),t=>t.v);
+const per=l=>Math.ceil(l.v/l.n);
+const monthly=()=>sum(loans.filter(l=>l.paid<l.n),per);
+const ratio=x=>inc()?x/inc()*100:0;
+const zone=r=>r>30?['r','Merah']:r>=20?['y','Kuning']:['g','Hijau'];
+const nextDue=l=>{const [y,m,d]=l.due.split('-').map(Number),x=new Date(Date.UTC(y,m-1+l.paid,1));x.setUTCDate(Math.min(d,new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate()));return x.toISOString().slice(0,10)};
+const out=()=>sum(tx.filter(t=>t.k==='Pengeluaran'),t=>t.v);
+function addTx(e){const f=readForm(e);tx.push({d:'2026-11-26',k:f.k,c:f.c,v:+f.v});xp+=5;render();toast('+5 XP karena mencatat')}
+function addLoan(e){const f=readForm(e);loans.push({p:f.p,i:f.i,v:+f.v,n:+f.n,due:f.due,paid:0});render();toast('Paylater dicatat. Tidak ada XP untuk paylater.')}
+function pay(i){const l=loans[i];l.paid++;if(l.paid===l.n){got.add('Lunas!');toast('Lunas! Badge diraih.')}else toast('Cicilan ditandai dibayar');render()}
+function meter(r){const [c,n]=zone(r);return `${bar(`Rasio cicilan <span class="tag ${c}">${n} ${r.toFixed(1)}%</span>`,'batas 20% dan 30%',r,c==='g'?'':c)}`}
+const budgetList=()=>Object.entries(budgets).map(([c,l])=>{const s=sum(tx.filter(t=>t.k==='Pengeluaran'&&t.c===c),t=>t.v),p=s/l*100;return bar(c,`sisa ${rp(l-s)}`,p,p>=100?'r':p>=80?'y':'')}).join('');
+const PAGES={
+'Dasbor':()=>{const due=loans.filter(l=>l.paid<l.n&&nextDue(l)<='2026-12-03');
+ return `<div class="card">${meter(ratio(monthly()))}</div><div class="grid">${stat('Pemasukan',rp(inc()))}${stat('Pengeluaran',rp(out()))}${stat('Cicilan per bulan',rp(monthly()))}${stat('XP',xp,'Level '+(Math.floor(Math.sqrt(xp/20))+1))}</div>
+ <div class="card"><h3>Jatuh tempo 7 hari ke depan</h3>${table(['Penyedia','Barang','Tanggal','Nominal'],due.map(l=>[esc(l.p),esc(l.i),nextDue(l),rp(per(l))]))}</div>
+ <div class="card"><h3>Tren pengeluaran 6 bulan</h3>${[['Jun',1500000],['Jul',1720000],['Agu',1640000],['Sep',1900000],['Okt',1800000],['Nov',out()]].map(([m,v])=>bar(m,rp(v),v/2000000*100)).join('')}</div>`},
+'Transaksi':()=>`<div class="card"><form onsubmit="addTx(event)"><label>Jenis<select name="k"><option>Pengeluaran</option><option>Pemasukan</option></select></label><label>Kategori<select name="c"><option>Makan</option><option>Hiburan</option><option>Transportasi</option><option>Uang saku</option><option>Lainnya</option></select></label><label>Nominal<input name="v" type="number" min="1" required></label><button class="btn">Simpan</button></form></div><div class="card">${table(['Tanggal','Jenis','Kategori','Nominal'],[...tx].reverse().map(t=>[t.d,t.k,t.c,rp(t.v)]))}</div>`,
+'Anggaran':()=>`<div class="card">${budgetList()}</div><div class="card"><form onsubmit="const f=readForm(event);budgets[f.c]=+f.l;render()"><label>Kategori<select name="c"><option>Makan</option><option>Hiburan</option><option>Transportasi</option><option>Lainnya</option></select></label><label>Batas bulanan<input name="l" type="number" min="1" required></label><button class="btn">Atur</button></form></div>`,
+'Paylater':()=>`<div class="card"><h3>Catat pembelian paylater</h3><form onsubmit="addLoan(event)"><label>Penyedia<input name="p" required></label><label>Barang<input name="i" required></label><label>Total dibayar<input name="v" type="number" min="1" required></label><label>Tenor (bulan)<input name="n" type="number" min="1" max="24" required></label><label>Jatuh tempo pertama<input name="due" type="date" required></label><button class="btn">Simpan</button></form></div><div class="card">${table(['Penyedia','Barang','Cicilan','Terbayar','Jatuh tempo',''],loans.map((l,i)=>[esc(l.p),esc(l.i),rp(per(l)),`${l.paid}/${l.n}`,l.paid<l.n?nextDue(l):'-',l.paid<l.n?`<button class="btn sm" onclick="pay(${i})">Tandai bayar</button>`:'<span class="tag g">lunas</span>']))}</div>`,
+'Simulasi checkout':()=>`<div class="card"><p class="k">Lihat dampaknya sebelum membeli.</p><form onsubmit="const f=readForm(event);sim={v:+f.v,n:+f.n};render()"><label>Total belanja<input name="v" type="number" min="1" value="${sim?sim.v:1500000}" required></label><label>Tenor (bulan)<input name="n" type="number" min="1" max="24" value="${sim?sim.n:3}" required></label><button class="btn">Hitung</button></form></div>${sim?(()=>{const m=monthly()+Math.ceil(sim.v/sim.n);return `<div class="card"><h3>Sekarang</h3>${meter(ratio(monthly()))}<h3>Setelah membeli</h3>${meter(ratio(m))}<p>Sisa uang bulanan setelah cicilan: <b>${rp(inc()-m)}</b></p></div>`})():''}`,
+'Pencapaian':()=>`<div class="card">${bar('Level '+(Math.floor(Math.sqrt(xp/20))+1),xp+' XP',(Math.sqrt(xp/20)%1)*100)}</div><div class="grid">${['Streak 7 hari','Bulan bebas paylater baru','Target tabungan tercapai','Lunas!'].map(b=>`<div class="card"><h3>${b}</h3><span class="tag ${got.has(b)?'g':'n'}">${got.has(b)?'diraih':'belum'}</span></div>`).join('')}</div>`
+};
+
+const ICONS={'Dasbor':'🏠','Transaksi':'🧾','Anggaran':'🎯','Paylater':'💳','Simulasi checkout':'🛒','Pencapaian':'🏆'};
+const lvl=()=>Math.floor(Math.sqrt(xp/20))+1;
+const hud=()=>$('#hud').innerHTML=bar(`Level ${lvl()}`,`${xp} / ${lvl()*lvl()*20} XP`,(xp-(lvl()-1)**2*20)/((lvl()**2-(lvl()-1)**2)*20)*100);
+const base=render;render=()=>{base();hud()};
+PAGES['Dasbor']=()=>{const r=ratio(monthly()),[c,n]=zone(r),col={g:'#34d399',y:'#f59e0b',r:'#ef4444'}[c],due=loans.filter(l=>l.paid<l.n&&nextDue(l)<='2026-12-03');
+ return `<div class="bento"><div class="card w2 h2"><h3>Rasio cicilan</h3><div class="gauge"><div style="--p:${Math.min(100,r*2)};--c:${col}"></div></div><div class="gv" style="color:${col}">${r.toFixed(1)}%</div><p style="text-align:center">Zona ${n}. Hijau di bawah 20%, merah di atas 30%.</p><p style="text-align:center;margin-top:12px"><button class="btn" onclick="go('Simulasi checkout')">Cek dulu sebelum checkout</button></p></div>
+ ${stat('💰 Pemasukan',rp(inc()))}${stat('💸 Pengeluaran',rp(out()))}${stat('💳 Cicilan per bulan',rp(monthly()))}${stat('🔥 Streak mencatat','7 hari')}
+ <div class="card w2"><h3>Misi minggu ini</h3><div class="mission">📝 Catat pengeluaran hari ini<b>+5 XP</b></div><div class="mission">🚫 Tidak menambah paylater bulan ini<b>badge</b></div><div class="mission">✅ Lunasi satu cicilan sampai selesai<b>badge Lunas!</b></div></div>
+ <div class="card w2"><h3>Jatuh tempo 7 hari ke depan</h3>${table(['Penyedia','Barang','Tanggal','Nominal'],due.map(l=>[esc(l.p),esc(l.i),nextDue(l),rp(per(l))]))}</div></div>
+ <div class="card"><h3>Pengeluaran 6 bulan</h3><div class="cols">${[['Jun',1500000],['Jul',1720000],['Agu',1640000],['Sep',1900000],['Okt',1800000],['Nov',out()]].map(([m,v])=>`<div class="col"><div><i style="height:${Math.min(100,v/20000)}%" title="${rp(v)}"></i></div>${m}</div>`).join('')}</div></div>`};
+function setMode(d){document.body.classList.toggle('dark',d);$('#mode').textContent=d?'☀️ Mode terang':'🌙 Mode gelap';try{localStorage.setItem('mode4',d?'dark':'light')}catch(e){}}
+try{if(localStorage.getItem('mode4')==='dark')setMode(true)}catch(e){}
+
+go(Object.keys(PAGES)[0]);
+</script></body></html>
