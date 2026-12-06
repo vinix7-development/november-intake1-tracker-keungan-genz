@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =================================
+   FINQUEST - GLOBAL THEME
+================================= */
+
+:root {
+    --fq-primary: #8B5CF6;
+    --fq-secondary: #A78BFA;
+    --fq-lavender: #C4B5FD;
+    --fq-mint: #34D399;
+    --fq-pink: #F472B6;
+    --fq-yellow: #FDE68A;
+    --fq-background: #F8FAFC;
+    --fq-text: #1F2937;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--fq-text);
+}
+
+/* =================================
+   AUTHENTICATION BACKGROUND
+================================= */
+
+.fq-auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 20px;
+    background:
+        linear-gradient(135deg, #F5F0FF, #FDF7FF 50%, #EFFBFA);
+}
+
+.fq-auth-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+}
+
+.fq-decoration {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.fq-decoration-one {
+    width: 280px;
+    height: 280px;
+    background: #DDD6FE;
+    top: -100px;
+    left: -80px;
+}
+
+.fq-decoration-two {
+    width: 350px;
+    height: 350px;
+    background: #FBCFE8;
+    bottom: -150px;
+    right: -100px;
+}
+
+.fq-decoration-three {
+    width: 160px;
+    height: 160px;
+    background: #A7F3D0;
+    top: 45%;
+    right: 8%;
+    opacity: 0.25;
+}
+
+/* =================================
+   BRAND
+================================= */
+
+.fq-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
+
+.fq-brand-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 16px;
+    font-size: 27px;
+    box-shadow: 0 5px 15px rgba(139, 92, 246, 0.15);
+}
+
+.fq-brand-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: #7954D6;
+}
+
+.fq-brand-name span {
+    color: #F472B6;
+}
+
+.fq-tagline {
+    color: #8B7AAE;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 28px;
+}
+
+/* =================================
+   AUTH CARD
+================================= */
+
+.fq-auth-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 36px;
+    border-radius: 26px;
+    text-align: left;
+    border: 1px solid rgba(196, 181, 253, 0.35);
+    box-shadow: 0 15px 45px rgba(111, 76, 180, 0.12);
+}
+
+.fq-auth-card h2,
+.fq-auth-card h1 {
+    font-family: 'Poppins', sans-serif;
+    color: #59419A;
+    font-weight: 700;
+}
+
+/* =================================
+   INPUT FIELDS
+================================= */
+
+.fq-auth-card input:not([type="checkbox"]):not([type="radio"]) {
+    width: 100%;
+    border: 1px solid #E5DDF7;
+    border-radius: 12px;
+    padding: 11px 14px;
+    background: #FCFAFF;
+    color: #374151;
+    transition: 0.2s ease;
+}
+
+.fq-auth-card input:focus {
+    outline: none;
+    border-color: var(--fq-primary);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+.fq-auth-card label {
+    color: #554A70;
+    font-weight: 700;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.fq-auth-card button[type="submit"] {
+    background: linear-gradient(135deg, #8B5CF6, #A78BFA);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 22px;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.fq-auth-card button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(139, 92, 246, 0.25);
+}
+
+/* =================================
+   LINKS
+================================= */
+
+.fq-auth-card a {
+    color: #8B5CF6;
+    font-weight: 700;
+}
+
+.fq-auth-card a:hover {
+    color: #6D42C2;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.fq-footer {
+    margin-top: 24px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #A394BE;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+    .fq-auth-card {
+        padding: 26px 20px;
+        border-radius: 20px;
+    }
+
+    .fq-brand-name {
+        font-size: 26px;
+    }
+
+    .fq-decoration-three {
+        display: none;
+    }
+}
